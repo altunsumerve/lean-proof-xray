@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>X-ray report: Smale</title><style>
+@page{size:A4;margin:18mm 17mm}body{font-family:'DejaVu Sans','Noto Sans',Arial,sans-serif;font-size:10.5pt;line-height:1.5;color:#1a1a1a;max-width:176mm;margin:0 auto}
+h1{font-size:21pt;margin:0 0 2pt}h2{font-size:13.5pt;margin:20pt 0 6pt;padding-bottom:3pt;border-bottom:1.5pt solid #1a1a1a}h2 small{font-size:8pt;font-weight:normal;color:#666;float:right;margin-top:5pt}
+.alt{color:#555;margin:0 0 12pt}.kunye{font-size:9pt;color:#444;margin-bottom:10pt}code{font-family:'DejaVu Sans Mono',monospace;font-size:9pt;background:#f1f1ee;padding:0 2pt;border-radius:2pt;word-break:break-all}
+table{border-collapse:collapse;width:100%;font-size:9.5pt}td,th{padding:4pt 6pt;border-bottom:.5pt solid #ccc;vertical-align:top;text-align:left}th{border-bottom:1pt solid #1a1a1a}td.s{text-align:right;white-space:nowrap}
+.ozet td:first-child{width:14pt;font-weight:bold;text-align:center}.ozet td:nth-child(2){width:32%;font-weight:bold}.ok td:first-child{color:#1c7c3c}.uyari td:first-child{color:#b45309}.bilgi td:first-child{color:#777}
+.herkes{font-size:11.5pt;line-height:1.6}.not{font-size:8.5pt;color:#555}.kutu{background:#f6f6f3;border-left:3pt solid #999;padding:7pt 10pt;font-size:9pt;margin-top:8pt}li{margin-bottom:4pt}.sayfa{page-break-before:always}
+</style></head><body>
+<h1>X-ray report</h1><p class='alt'>What is inside a Lean proof</p>
+<p class='kunye'><b>Root theorem:</b> <code>Smale</code><br><b>Source:</b> leanprover-community/sphere-eversion 33ab3d626854a0f0f04ed5772e3102d652e96475 leanprover/lean4:v4.35.0</p>
+<h2>Summary <small>counted by the tool</small></h2><table class='ozet'>
+<tr class='bilgi'><td>·</td><td>What it proves</td><td>Reading the main statement requires opening 2 project definitions.</td></tr>
+<tr class='ok'><td>✓</td><td>What it rests on</td><td>Only Lean's standard axioms (Classical.choice, Quot.sound, propext). No missing proof.</td></tr>
+<tr class='bilgi'><td>·</td><td>How large</td><td>The proof has 1,715 project declarations; 1,306 of them are theorems.</td></tr>
+<tr class='bilgi'><td>·</td><td>Which way it goes</td><td>The junction of the proof: <code>immersionRel_satisfiesHPrincipleWith</code> (share 79.7%: that much of the proof exists only for it).</td></tr>
+<tr class='ok'><td>✓</td><td>Conditions that test nothing</td><td>None found (the whole export was scanned).</td></tr>
+<tr class='ok'><td>✓</td><td>Statements carried as hypotheses</td><td>0</td></tr>
+<tr class='bilgi'><td>·</td><td>Repetition</td><td>7.7% of the theorem statements are copies, under another name, of a statement already there.</td></tr>
+</table>
+<h2>For everyone</h2><p>No story has been written for this proof yet. The map is ready; the story step is run with arac/hikaye/ANLATICI.md.</p>
+<h2 class='sayfa'>Evidence <small>counted by the tool</small></h2><h3>The largest steps</h3><table><tr><th>Step</th><th>Share</th><th>Exists only for</th></tr>
+<tr><td><code>Smale</code></td><td class='s'>%100.0</td><td>—</td></tr>
+<tr><td><code>sphere_eversion</code></td><td class='s'>%99.9</td><td><code>Smale</code></td></tr>
+<tr><td><code>immersionRel_satisfiesHPrincipleWith</code></td><td class='s'>%79.7</td><td><code>sphere_eversion</code></td></tr>
+<tr><td><code>RelMfld.Ample.satisfiesHPrincipleWith</code></td><td class='s'>%77.7</td><td><code>immersionRel_satisfiesHPrincipleWith</code></td></tr>
+<tr><td><code>RelMfld.Ample.satisfiesHPrinciple</code></td><td class='s'>%64.9</td><td><code>RelMfld.Ample.satisfiesHPrincipleWith</code></td></tr>
+<tr><td><code>OpenSmoothEmbedding.improve_formalSol</code></td><td class='s'>%52.2</td><td><code>RelMfld.Ample.satisfiesHPrinciple</code></td></tr>
+<tr><td><code>RelLoc.FormalSol.improve_htpy&#x27;</code></td><td class='s'>%29.0</td><td><code>OpenSmoothEmbedding.improve_formalSol</code></td></tr>
+<tr><td><code>RelLoc.FormalSol.improve</code></td><td class='s'>%28.8</td><td><code>RelLoc.FormalSol.improve_htpy&#x27;</code></td></tr>
+<tr><td><code>exist_loops</code></td><td class='s'>%20.7</td><td><code>RelLoc.FormalSol.improve</code></td></tr>
+<tr><td><code>exist_loops_aux2</code></td><td class='s'>%9.9</td><td><code>exist_loops</code></td></tr>
+<tr><td><code>RelMfld.SatisfiesHPrinciple.satisfiesHPrincipleWith</code></td><td class='s'>%6.4</td><td><code>RelMfld.Ample.satisfiesHPrincipleWith</code></td></tr>
+<tr><td><code>exists_stability_dist</code></td><td class='s'>%5.2</td><td><code>RelMfld.Ample.satisfiesHPrinciple</code></td></tr>
+<tr><td><code>exists_surrounding_loops</code></td><td class='s'>%3.8</td><td><code>exist_loops_aux2</code></td></tr>
+<tr><td><code>nice_atlas</code></td><td class='s'>%3.0</td><td><code>stdLocalisationData</code></td></tr>
+</table><p class='not'>“Share”: the part of the proof that exists only for that step. It is not a measure of importance.</p>
+<div class='kutu'><b>Who did what.</b> Every number in the summary and on the evidence page was counted by fixed rules from Lean's own export; no AI was used and anyone who reruns it gets the same numbers. The sections “For everyone”, “The idea in five sentences”, “For a mathematician” and “What the narrator could not tell” were written by a language model (Claude), which saw only the map and the code of the single declarations it asked for. The checker confirms the structure of the story (are the steps real, in their real places, with their real weights); it does not confirm the mathematical reading. That reading has not been reviewed by a mathematician.</div><p class='not'>lean-proof-xray · github.com/altunsumerve/lean-proof-xray</p></body></html>

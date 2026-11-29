@@ -16,3 +16,8 @@
 |---|---|---|---:|
 | `SmoothPartitionOfUnity.finsupport.eq_1` | … | `Eq.refl` | <%0,1 |
 | `Loop.roundTripFamily._proof_2` | Her X : Type, x : X, y : X, γ : Path(x, y) ve t ∈ ℝ (koşullar: [TopologicalSpace(X)]) için: (extend(γ))(t) = (extend(γ))(t). | `rfl` | <%0,1 |
+
+## D. Bütün kayıtta gövdesi `True` olan tanımlar (0; kayıttaki tanımların tamamı tarandı, kütüphane dahil)
+
+| Ad | Argüman |
+|---|---:|

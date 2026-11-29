@@ -16,3 +16,8 @@
 |---|---|---|---:|
 | `SmoothPartitionOfUnity.finsupport.eq_1` | … | `Eq.refl` | <0.1% |
 | `Loop.roundTripFamily._proof_2` | For every X : Type, x : X, y : X, γ : Path(x, y) and t ∈ ℝ (with: [TopologicalSpace(X)]): (extend(γ))(t) = (extend(γ))(t). | `rfl` | <0.1% |
+
+## D. Definitions whose body is `True` in the whole export (0; all definitions scanned, library included)
+
+| Name | Arguments |
+|---|---:|
