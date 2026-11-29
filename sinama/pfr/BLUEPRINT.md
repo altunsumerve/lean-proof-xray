@@ -40,8 +40,8 @@ Yapısal seçim kuralları: kuralın seçtiği adaylardan kaçı blueprint'te (k
 | yardımcı olmayan çocuğu olan / has a non-auxiliary child | 126 | 36% | 49% |
 | en az 2 yerde kullanılan / used in at least 2 places | 154 | 28% | 47% |
 | çocuğu olan VEYA ≥2 yerde kullanılan / children or ≥2 users | 242 | 31% | 80% |
-| alt ağaç ağırlığı ≥ %0,5 / subtree weight ≥ 0.5% | 84 | 50% | 46% |
-| ağırlık ≥ %0,5 VEYA ≥2 yerde kullanılan / weight ≥ 0.5% or ≥2 users | 215 | 34% | 79% |
+| alt ağaç ağırlığı ≥ %0,5 / subtree weight ≥ 0.5% | 83 | 51% | 46% |
+| ağırlık ≥ %0,5 VEYA ≥2 yerde kullanılan / weight ≥ 0.5% or ≥2 users | 214 | 34% | 79% |
 | hepsi (her aday) / everything | 375 | 25% | 100% |
 
 Ağırlık sıralamasının en geride bıraktığı blueprint teoremleri / blueprint theorems ranked lowest by weight:
@@ -116,8 +116,8 @@ Kodda karşılığı olmayan iddialar (ilk 30) / claims not backed by the code:
 - `ruzsa-triangle-improved` (`ent_of_diff_le`) → `subadditive` (`ProbabilityTheory.entropy_pair_le_add`)
 - `cond-dist-def` (`condRuzsaDist`) → `ruz-dist-def` (`rdist_def`)
 - `cond-dist-alt` (`condRuzsaDist_of_copy`) → `copy-ent` (`ProbabilityTheory.IdentDistrib.entropy_congr`)
-- `cond-dist-alt` (`condRuzsaDist_of_copy`) → `ruz-indep` (`ProbabilityTheory.IndepFun.rdist_eq`)
 - `cond-dist-alt` (`condRuzsaDist_of_copy`) → `ruz-copy` (`ProbabilityTheory.IdentDistrib.rdist_congr`)
+- `cond-dist-alt` (`condRuzsaDist_of_copy`) → `ruz-indep` (`ProbabilityTheory.IndepFun.rdist_eq`)
 - `entropic-bsg` (`ent_bsg`) → `add-entropy` (`ProbabilityTheory.entropy_pair_eq_add`)
 - `uniform-entropy` (`ProbabilityTheory.IsUniform.entropy_eq`) → `concave` (`Real.strictConcaveOn_negMulLog`)
 - `conditional-chain-rule` (`ProbabilityTheory.cond_chain_rule`) → `chain-rule` (`ProbabilityTheory.chain_rule`)
@@ -135,18 +135,18 @@ Kodda karşılığı olmayan iddialar (ilk 30) / claims not backed by the code:
 Kodda olup blueprint'te yazılmamış bağımlılık örnekleri (ilk 30) / dependencies in the code missing from the blueprint:
 
 - `zero-large` (`sub_mem_symmGroup`) → `ProbabilityTheory.IndepFun`
-- `zero-large` (`sub_mem_symmGroup`) → `ProbabilityTheory.entropy`
 - `zero-large` (`sub_mem_symmGroup`) → `ProbabilityTheory.condEntropy_sub_right`
+- `zero-large` (`sub_mem_symmGroup`) → `ProbabilityTheory.entropy`
 - `sym-zero` (`isUniform_sub_const_of_rdist_eq_zero`) → `ProbabilityTheory.entropy`
-- `lem:100pc-self` (`exists_isUniform_of_rdist_self_eq_zero`) → `ProbabilityTheory.IdentDistrib.rdist_congr`
 - `lem:100pc-self` (`exists_isUniform_of_rdist_self_eq_zero`) → `ProbabilityTheory.IndepFun`
 - `lem:100pc-self` (`exists_isUniform_of_rdist_self_eq_zero`) → `ProbabilityTheory.IsUniform`
+- `lem:100pc-self` (`exists_isUniform_of_rdist_self_eq_zero`) → `ProbabilityTheory.entropy`
 - `lem:100pc` (`exists_isUniform_of_rdist_eq_zero`) → `ProbabilityTheory.IsUniform`
-- `lem:100pc` (`exists_isUniform_of_rdist_eq_zero`) → `ProbabilityTheory.entropy`
 - `lem:100pc` (`exists_isUniform_of_rdist_eq_zero`) → `rdist_symm`
+- `lem:100pc` (`exists_isUniform_of_rdist_eq_zero`) → `ProbabilityTheory.entropy`
 - `neg-ent` (`ProbabilityTheory.entropy_neg`) → `ProbabilityTheory.entropy`
-- `shear-ent` (`ProbabilityTheory.condEntropy_add_right`) → `ProbabilityTheory.entropy`
 - `shear-ent` (`ProbabilityTheory.condEntropy_add_right`) → `ProbabilityTheory.cond`
+- `shear-ent` (`ProbabilityTheory.condEntropy_add_right`) → `ProbabilityTheory.entropy`
 - `shear-ent` (`ProbabilityTheory.condEntropy_add_right`) → `ProbabilityTheory.entropy_comp_of_injective`
 - `sumset-lower-gen` (`ProbabilityTheory.max_entropy_sub_mutualInfo_le_entropy_add`) → `ProbabilityTheory.entropy`
 - `sumset-lower-gen` (`ProbabilityTheory.max_entropy_sub_mutualInfo_le_entropy_add`) → `ProbabilityTheory.mutualInfo`
@@ -155,13 +155,13 @@ Kodda olup blueprint'te yazılmamış bağımlılık örnekleri (ilk 30) / depen
 - `sumset-lower` (`ProbabilityTheory.max_entropy_le_entropy_add`) → `ProbabilityTheory.entropy`
 - `sumset-lower` (`ProbabilityTheory.max_entropy_le_entropy_add`) → `ProbabilityTheory.mutualInfo`
 - `ruz-copy` (`ProbabilityTheory.IdentDistrib.rdist_congr`) → `ProbabilityTheory.entropy`
-- `ruz-indep` (`ProbabilityTheory.IndepFun.rdist_eq`) → `ProbabilityTheory.entropy`
 - `ruz-indep` (`ProbabilityTheory.IndepFun.rdist_eq`) → `ProbabilityTheory.IndepFun`
+- `ruz-indep` (`ProbabilityTheory.IndepFun.rdist_eq`) → `ProbabilityTheory.entropy`
 - `ruzsa-symm` (`rdist_symm`) → `ProbabilityTheory.entropy`
-- `ruzsa-diff` (`diff_ent_le_rdist`) → `ProbabilityTheory.IdentDistrib.rdist_congr`
 - `ruzsa-diff` (`diff_ent_le_rdist`) → `ProbabilityTheory.IndepFun`
 - `ruzsa-diff` (`diff_ent_le_rdist`) → `ProbabilityTheory.entropy`
+- `ruzsa-diff` (`diff_ent_le_rdist`) → `ProbabilityTheory.independent_copies`
 - `ruzsa-nonneg` (`rdist_nonneg`) → `ProbabilityTheory.entropy`
-- `ruzsa-triangle-improved` (`ent_of_diff_le`) → `ProbabilityTheory.mutualInfo_nonneg`
 - `ruzsa-triangle-improved` (`ent_of_diff_le`) → `ProbabilityTheory.IndepFun`
+- `ruzsa-triangle-improved` (`ent_of_diff_le`) → `ProbabilityTheory.entropy_neg`
 

@@ -105,7 +105,7 @@ Dayandığı parçalar:
 - %3,3: [`sum_of_rdist_eq_char_2`]
 - %3,2: [`condRuzsaDist_le'`]
 - %2,1: [`condRuzsaDistance_ge_of_min`]
-- %11,2: 50 küçük yardımcı sonuç
+- %11,1: 50 küçük yardımcı sonuç
 
 **Adım 5 — ispatın %13,1** [`cond_construct_good`]
 

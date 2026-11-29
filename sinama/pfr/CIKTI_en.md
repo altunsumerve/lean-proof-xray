@@ -105,7 +105,7 @@ It rests on:
 - 3.3%: [`sum_of_rdist_eq_char_2`]
 - 3.2%: [`condRuzsaDist_le'`]
 - 2.1%: [`condRuzsaDistance_ge_of_min`]
-- 11.2%: 50 small auxiliary results
+- 11.1%: 50 small auxiliary results
 
 **Step 5 — 13.1% of the proof** [`cond_construct_good`]
 

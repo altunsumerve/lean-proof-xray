@@ -8,13 +8,13 @@ Bu sayfadaki sayılar resmi Lean kaydının (lean4export) bağımlılık grafiğ
 
 | | Bildirim / declarations | İfade ağırlığı / expression weight |
 |---|---:|---:|
-| Kayıttaki toplam / total in the export | 52.360 | 6.016.221 |
-| Kütüphane (Mathlib ve altı) / library | 51.698 | 5.604.081 |
-| Proje / project | 662 | 412.140 |
-| &nbsp;&nbsp;kökün ispat konisinde / in the root's proof cone | 658 (%99,4) | 412.140 (%100,0) |
+| Kayıttaki toplam / total in the export | 52.415 | 6.028.979 |
+| Kütüphane (Mathlib ve altı) / library | 51.753 | 5.616.813 |
+| Proje / project | 662 | 412.166 |
+| &nbsp;&nbsp;kökün ispat konisinde / in the root's proof cone | 658 (%99,4) | 412.166 (%100,0) |
 | &nbsp;&nbsp;**kullanılmayan / unused by the root** | **4** (%0,6) | 0 (%0,0) |
 | Kökün önermesini anlamak için gereken proje bildirimi / project declarations needed to read the root's statement | 1 | |
-| Konideki kütüphane bildirimi / library declarations in the cone | 50.918 | |
+| Konideki kütüphane bildirimi / library declarations in the cone | 50.972 | |
 
 > Not / note: bu satır yalnızca girdideki kaydı sayar. Kayıt belirli teoremler için dışa aktarıldıysa yalnızca onların gerektirdiğini içerir; o teoremlerin kullanmadığı proje kodu kayıtta yoktur ve burada sayılmaz. / This row counts only what is in the input record. A record exported for specific theorems contains only what they need, so project code those theorems do not use is absent from it and is not counted here.
 
@@ -135,9 +135,7 @@ PFR_conjecture  [teorem]  alt=658  %100,0  kullanan=1
         … ve 3 küçük çocuk daha
       ProbabilityTheory.Kernel.aefiniteKernelSupport_of_cond  [teorem]  alt=16  %0,6  kullanan=1
         … ve 14 küçük çocuk daha
-      ProbabilityTheory.Kernel.disintegration  [teorem]  alt=6  %0,5  kullanan=1
-        … ve 5 küçük çocuk daha
-      … ve 1 küçük çocuk daha
+      … ve 2 küçük çocuk daha
     ProbabilityTheory.measureMutualInfo_nonneg_aux  [teorem]  alt=24  %3,0  kullanan=2
       … ve 23 küçük çocuk daha
     ProbabilityTheory.chain_rule'  [teorem]  alt=8  %1,2  kullanan=2
