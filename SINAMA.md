@@ -6,7 +6,7 @@ Kurallı üretildi (`arac/sinama_tablo.py`). "İsabet": aracın en ağır dediğ
 |---|---:|---:|---:|---:|---:|---|
 | alpoge | 1270184 | — | — | — | 0 | — |
 | carleson | 4974 | 94 / 213 (%44) | %11.7 | 202 / 209 | 0 | örtüşüyor (elle, 26 Kas) |
-| fltregular | 426 | — | — | — | 0 | örtüşüyor (elle, 26 Kas) |
+| fltregular | 413 | — | — | — | 0 | örtüşüyor (elle, 26 Kas) |
 | grh300 | 50275 | — | — | — | 1 | — |
 | grh76 | 37770 | — | — | — | 2 | — |
 | pfr | 662 | 45 / 92 (%49) | %24.5 | 167 / 194 | 0 | örtüşüyor (elle, 25 Kas) |
