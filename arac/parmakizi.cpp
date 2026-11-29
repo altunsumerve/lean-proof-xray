@@ -98,12 +98,14 @@ int main(int argc, char** argv) {
         else if (kv.k == "strVal") h = mix(hs("str"), hs(string(kv.v, kv.e - kv.v)));
         else {
           auto o = obj(kv.v); h = hs(kv.k);
+          // lean4export writes the binder name of lam / forallE / letE under the key "name", the same key as the constant of `const`
+          const bool binder = kv.k == "lam" || kv.k == "forallE" || kv.k == "letE";
           for (auto& x : o) {
             const string& f = x.k;
             if (f == "fn" || f == "arg" || f == "type" || f == "body" || f == "value" || f == "struct" || f == "expr" || f == "binderType") h = mix(mix(h, hs(f)), hexp(num(x.v)));
+            else if (f == "binderName" || (binder && f == "name")) {}  // bağlayıcı adları anlamı değiştirmez
             else if (f == "name" || f == "declName" || f == "typeName") h = mix(mix(h, hs(f)), hname(num(x.v)));
             else if (f == "us") { for (long l : nums(x.v, x.e)) h = mix(h, hlev(l)); }
-            else if (f == "binderName") {}  // bağlayıcı adları anlamı değiştirmez
             else h = mix(mix(h, hs(f)), hs(string(x.v, x.e - x.v)));  // binderInfo, idx, nondep, ...
           }
         }

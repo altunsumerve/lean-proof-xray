@@ -7,6 +7,7 @@ TR: 1) Elle yazılmış küçük bir lean4export kaydı: koni → agac → karsi
        hesaplananla karşılaştırılır (X, Y'nin baskınıdır <=> X silinince Y köke bağlanamaz).
 EN: 1) A hand-written tiny export through koni → agac → karsila, against hand-computed expectations.
     2) Random dependency graphs: agac.cpp's dominator tree and subtree sums against brute force from the definition.
+    3) Fingerprints (parmakizi.cpp): equal up to bound variable names, different otherwise.
 
 Kullanım / usage: python3 test/grafik_test.py [tekrar=300]
 """
@@ -118,6 +119,46 @@ def kucuk_kayit(g, koni, agac, karsila):
     print("küçük kayıt: aksiyom listesi, karşılama sınıfları ve rapor beklenenle aynı")
 
 
+def parmak_izi(g, parmak):
+    """Fingerprints (parmakizi.cpp) must not depend on bound variable names, and must depend on everything else.
+    The export is written with sorted keys, as lean4export writes it (binder names are under the key "name")."""
+    AD = ["P", "Q", "x", "y", "t1", "t2", "t3", "t4", "d1", "d2"]
+    no = {a: i for i, a in enumerate(AD, 1)}
+    L = [{"in": no[a], "str": {"pre": 0, "str": a}} for a in AD]
+    E = []
+
+    def e(d):
+        E.append(d)
+        L.append(dict({"ie": len(E) - 1}, **d))
+        return len(E) - 1
+
+    def bag(tur, ad, tip, govde, bi="default"):
+        return e({tur: {"name": no[ad], "type": tip, "body": govde, "binderInfo": bi}})
+
+    prop = e({"sort": 0})
+    for a in ("P", "Q"):
+        L.append({"axiom": {"name": no[a], "levelParams": [], "type": prop}})
+    p, q, b0 = e({"const": {"name": no["P"], "us": []}}), e({"const": {"name": no["Q"], "us": []}}), e({"bvar": 0})
+    T = {"t1": bag("forallE", "x", p, p), "t2": bag("forallE", "y", p, p), "t3": bag("forallE", "x", q, p), "t4": bag("forallE", "x", p, p, "implicit")}
+    for a in ("t1", "t2", "t3", "t4"):
+        L.append({"thm": {"name": no[a], "levelParams": [], "type": T[a], "value": b0}})
+    for a, v in (("d1", "x"), ("d2", "y")):
+        L.append({"def": {"name": no[a], "levelParams": [], "type": T["t1"], "value": bag("lam", v, p, b0)}})
+    kayit = os.path.join(g, "parmak.ndjson")
+    with open(kayit, "w") as f:
+        for d in L:
+            f.write(json.dumps(d, separators=(",", ":"), sort_keys=True) + "\n")
+    with open(kayit, "rb") as f:
+        r = subprocess.run([parmak, os.path.join(g, "p.bin"), os.path.join(g, "yok.txt")], stdin=f, env=dict(os.environ, KUNYE_KAPASITE="4096"),
+                           check=True, capture_output=True, text=True)
+    iz = {s.split("\t")[0]: s.split("\t") for s in r.stdout.splitlines()}
+    assert iz["t1"][2] == iz["t2"][2], ("the bound variable name changed the statement fingerprint", iz["t1"], iz["t2"])
+    assert iz["d1"][3] == iz["d2"][3], ("the bound variable name changed the definition fingerprint", iz["d1"], iz["d2"])
+    assert iz["t3"][2] != iz["t1"][2], ("a different constant in the statement gave the same fingerprint", iz["t3"])
+    assert iz["t4"][2] != iz["t1"][2], ("a different binder kind gave the same fingerprint", iz["t4"])
+    print("fingerprints: the same up to bound variable names, different for another constant or binder kind")
+
+
 def kaba_kuvvet(n, kom, w):
     def eris(yasak):
         g, y = set(), [0] if yasak != 0 else []
@@ -179,4 +220,5 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as g:
         koni, agac, karsila = derle(g, "koni"), derle(g, "agac"), derle(g, "karsila")
         kucuk_kayit(g, koni, agac, karsila)
+        parmak_izi(g, derle(g, "parmakizi"))
         rastgele(g, agac, tekrar)
