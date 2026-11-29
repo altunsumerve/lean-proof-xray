@@ -1,11 +1,16 @@
 # Test — Lean gerektirmeyen sınamalar / tests that need no Lean
 # TR: arac/ ya da test/ değişince koşar (yaklaşık 1 dakika): düz cümle çevirisi (test/duz_test.py) ve grafik araçları
 #     (test/grafik_test.py: aksiyom listesi, "nerede kuruluyor" sınıfları, baskınlık ağacının kaba kuvvetle karşılaştırması).
-# EN: Runs when arac/ or test/ change: plain-sentence tests and graph-tool tests (dominator tree against brute force).
+# EN: Runs when arac/ or test/ change, on pushes and on pull requests: plain-sentence tests and graph-tool tests (dominator tree against brute force).
 name: test
 on:
   workflow_dispatch:
   push:
+    paths:
+      - "arac/**"
+      - "test/**"
+      - ".github/workflows/test.yml"
+  pull_request:
     paths:
       - "arac/**"
       - "test/**"
